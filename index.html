@@ -13,7 +13,7 @@
   </head>
   <body>
     <!-- nav starts -->
-    <nav>
+    <nav class="nav-section">
       <div class="nav-left">
         <img src="./images/logo.png" alt="Microsoft Logo" />
         <ul class="nav-links">
@@ -29,15 +29,18 @@
             <a href="#">All Microsoft</a>
           </li>
           <li>
-            <a href="#">Search &nbsp<i class="fas fa-search"></i></a>
+            <a href="#">Search <span></span><i class="fas fa-search"></i></a>
           </li>
           <li>
-            <a href="#">Cart &nbsp<i class="fas fa-shopping-cart"></i></a>
+            <a href="#">Cart <i class="fas fa-shopping-cart"></i></a>
           </li>
           <li>
-            <a href="#">Sign in &nbsp<i class="fas fa-user"></i></a>
+            <a href="#">Sign in <i class="fas fa-user"></i></a>
           </li>
         </ul>
+      </div>
+      <div class="hamburger">
+        <i class="fa-solid fa-bars"></i>
       </div>
     </nav>
     <!-- nav ends -->
@@ -172,7 +175,7 @@
 
     <!-- footer starts -->
     <footer class="footer-section">
-      <div>
+      <div class="footer-column">
         <p><b>What's New</b></p>
         <ul>
           <li><a href="#">Surface Pro</a></li>
@@ -183,7 +186,7 @@
           <li><a href="#">Xbox Series X</a></li>
         </ul>
       </div>
-      <div>
+      <div class="footer-column">
         <p><b>Microsoft Store</b></p>
         <ul>
           <li><a href="#">Account Profile</a></li>
@@ -192,7 +195,7 @@
           <li><a href="#">Order Tracking</a></li>
         </ul>
       </div>
-      <div>
+      <div class="footer-column">
         <p><b>Education</b></p>
         <ul>
           <li><a href="#">Microsoft Education</a></li>
@@ -205,7 +208,7 @@
           <li><a href="#">Educator Resources</a></li>
         </ul>
       </div>
-      <div>
+      <div class="footer-column">
         <p><b>Business</b></p>
         <ul>
           <li><a href="#">Enterprise</a></li>
@@ -218,7 +221,7 @@
           <li><a href="#">Microsoft Teams</a></li>
         </ul>
       </div>
-      <div>
+      <div class="footer-column">
         <p><b>Developer & IT</b></p>
         <ul>
           <li><a href="#">Microsoft Developer</a></li>
@@ -230,7 +233,7 @@
           <li><a href="#">Microsoft Documentation</a></li>
         </ul>
       </div>
-      <div>
+      <div class="footer-column">
         <p><b>Company</b></p>
         <ul>
           <li><a href="#">About Microsoft</a></li>
@@ -243,5 +246,17 @@
       </div>
     </footer>
     <!-- footer ends -->
+
+    <!-- JS -->
+    <script>
+      const hamburger = document.querySelector(".hamburger");
+      const navLinks = document.querySelector(".nav-links");
+      const navRight = document.querySelector(".nav-right");
+
+      hamburger.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+        navRight.classList.toggle("active");
+      });
+    </script>
   </body>
 </html>

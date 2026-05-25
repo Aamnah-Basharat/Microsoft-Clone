@@ -8,12 +8,15 @@ body {
 }
 
 /* Navigation */
-nav {
+.nav-section {
   display: flex;
+  position: fixed;
+  width: 100%;
+  background: white;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 40px 10px 40px;
-  background-color: #ffffff;
+  padding: 20px 40px;
+  z-index: 1000;
 }
 .nav-left {
   display: flex;
@@ -21,27 +24,34 @@ nav {
   gap: 30px;
 }
 .nav-left img {
-  height: 40px;
+  width: 110px;
 }
 .nav-links {
   list-style: none;
   display: flex;
-  gap: 30px;
+  gap: 20px;
 }
 .nav-links li a {
   text-decoration: none;
-  color: #333;
+  color: black;
   font-size: 14px;
-  font-weight: 600;
 }
 .nav-links li a:hover {
   text-decoration: underline;
+}
+.hamburger {
+  display: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+.nav-right .nav-links {
+  align-items: center;
+  gap: 30px;
 }
 
 /* banner Section */
 .banner-section {
   background-image: url("./images/banner.webp");
-  width: 100%;
   height: 80vh;
   background-size: cover;
   background-position: center;
@@ -144,4 +154,73 @@ nav {
 }
 .footer-section ul li a:hover {
   text-decoration: underline;
+}
+
+/* Responsive Design */
+/* Tablet */
+@media (max-width: 1024px) {
+  .card-container {
+    flex-wrap: wrap;
+  }
+  .card {
+    width: 48%;
+    margin-bottom: 20px;
+  }
+  .footer-section {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .footer-column {
+    width: 30%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+  }
+  .nav-left .nav-links,
+  .nav-right {
+    display: none;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    background: white;
+    flex-direction: column;
+    padding: 20px;
+    gap: 15px;
+  }
+  .nav-links.active,
+  .nav-right.active {
+    display: flex;
+  }
+  .nav-section {
+    padding: 15px 20px;
+  }
+  .banner {
+    padding-left: 30px;
+    height: 400px;
+  }
+  .banner-content h1 {
+    font-size: 24px;
+  }
+
+  .cards-section {
+    flex-direction: column;
+  }
+
+  .card {
+    width: 100%;
+  }
+
+  .footer {
+    flex-direction: column;
+    padding: 30px;
+  }
+
+  .footer-column {
+    width: 100%;
+  }
 }
